@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Dice Roller</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #e0e7ff;
+        }
+
+        /* The Dice Visual */
+        #dice {
+            font-size: 100px;
+            background: white;
+            width: 150px;
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            transition: transform 0.2s ease-in-out;
+        }
+
+        /* The Roll Button */
+        button {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: white;
+            background-color: #4f46e5;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            touch-action: manipulation; /* Optimizes for mobile tapping */
+        }
+
+        button:active {
+            transform: scale(0.95);
+            background-color: #4338ca;
+        }
+
+        /* Animation class added via JavaScript */
+        .rolling {
+            animation: shake 0.3s infinite;
+        }
+
+        @keyframes shake {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(10deg); }
+            75% { transform: rotate(-10deg); }
+            100% { transform: rotate(0deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="dice">⚀</div>
+    <button onclick="rollDice()">Roll the Dice!</button>
+
+    <script>
+        function rollDice() {
+            const diceElement = document.getElementById('dice');
+            const diceFaces = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+            
+            // Add shaking animation
+            diceElement.classList.add('rolling');
+
+            // Wait 500ms (half a second) then show result
+            setTimeout(() => {
+                const randomIndex = Math.floor(Math.random() * 6);
+                diceElement.textContent = diceFaces[randomIndex];
+                diceElement.classList.remove('rolling');
+            }, 500);
+        }
+    </script>
+
+</body>
+</html>
